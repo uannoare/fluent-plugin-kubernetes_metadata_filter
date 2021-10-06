@@ -67,7 +67,7 @@ module KubernetesMetadata
       end
 
       # collect container information
-      container_meta = Hash[pod_object['spec']['containers'].map { |c| [c['name'], {'image' => c['image']}] }]
+      container_meta = Hash[pod_object[:spec][:containers].map { |c| [c[:name], {'image' => c[:image]}] }]
 
       kubernetes_metadata = {
         'namespace_name' => pod_object[:metadata][:namespace],
